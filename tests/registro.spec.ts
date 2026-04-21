@@ -1,70 +1,77 @@
 import { test, expect } from "@playwright/test";
+import { RegisterPage } from "../Pages/RegisterPage";
+import TestData from "../Data/TestData.json"; //importa los datos de prueba
+
+let registerPage: RegisterPage; // declara una variable de tipo RegisterPage
+
+test.beforeEach(async ({ page }) => {
+  //hook que se ejecuta antes de cada test
+  registerPage = new RegisterPage(page); // crea una instancia de la clase RegisterPage
+  await registerPage.visitarPaginaRegistro(); //navega a la pagina de registro
+});
 
 test("TC01 verificacion de elementos visuales en pagina de registro", async ({
   page,
 }) => {
-  await page.goto("http://localhost:3000/");
-  await expect(page.locator('input[name="firstName"]')).toBeVisible();
-  await expect(page.locator('input[name="lastName"]')).toBeVisible();
-  await expect(page.locator('input[name="email"]')).toBeVisible();
-  await expect(page.locator('input[name="password"]')).toBeVisible();
-  await expect(page.getByTestId("boton-registrarse")).toBeVisible();
+  await expect(registerPage.firstNameInput).toBeVisible(); //verifica que el elemento sea visible
+  await expect(registerPage.lastNameInput).toBeVisible();
+  await expect(registerPage.emailInput).toBeVisible();
+  await expect(registerPage.passwordInput).toBeVisible();
+  await expect(registerPage.registerButton).toBeVisible();
   await page.waitForTimeout(5000); // espera 5 segundos
 });
 
 test("TC02 Verificar boton de registro deshabilitado", async ({ page }) => {
-  await page.goto("http://localhost:3000/");
-  await expect(page.getByTestId("boton-registrarse")).toBeDisabled();
+  await expect(registerPage.registerButton).toBeDisabled();
 });
 
 test("TC03 Verificar boton se habilita", async ({ page }) => {
-  await page.goto("http://localhost:3000/");
-  await page.fill('input[name="firstName"]', "John");
-  await page.fill('input[name="lastName"]', "Doe");
-  await page.fill('input[name="email"]', "prueba@mail.com");
-  await page.fill('input[name="password"]', "Welcome1234");
-  await expect(page.getByTestId("boton-registrarse")).toBeEnabled();
+  await registerPage.completarFormularioRegistro(
+    "John",
+    "Doe",
+    "prueba1231234@gmail.com",
+    "Welcome1234",
+  );
+  await expect(registerPage.registerButton).toBeEnabled();
 });
 
 test("TC04 Verificar redireccionamiento a pagina de inicio de sesion", async ({
   page,
 }) => {
-  await page.goto("http://localhost:3000/");
-  await page.getByTestId("boton-login-header-signup").click();
+  await registerPage.hacerClickEnElBotonDeLogin();
   await expect(page).toHaveURL("http://localhost:3000/login");
   await page.waitForTimeout(5000);
 });
 
 test("TC05 Verificar registro exitoso con datos validos", async ({ page }) => {
-  await page.goto("http://localhost:3000/");
-  await page.locator('input[name="firstName"]').fill("John");
-  await page.locator('input[name="lastName"]').fill("Doe");
-  await page
-    .locator('input[name="email"]')
-    .fill("prueba" + Date.now().toString() + "@mail.com"); //el mail es aleatrotio para evitar conflictos
-  await page.locator('input[name="password"]').fill("Welcome1234");
-  await page.getByTestId("boton-registrarse").click();
-  await expect(page.getByText("Registro exitoso")).toBeVisible();
+  await registerPage.completarYHacerClickEnElBotonDeRegistro(
+    "Jonh",
+    "Doe",
+    "prueba" + Date.now().toString() + "@mail.com",
+    "Welcome1234",
+  );
+  await expect(registerPage.successMessage).toBeVisible();
   //await expect (page).toHaveURL("http://localhost:3000/login");
 });
 
 test("TC06 Verificar que un usuario no pueda registrarse con un correo electronico ya existente", async ({
   page,
 }) => {
-  const email = "prueba" + Date.now().toString() + "@mail.com";
-  await page.goto("http://localhost:3000/");
-  await page.locator('input[name="firstName"]').fill("John");
-  await page.locator('input[name="lastName"]').fill("Doe");
-  await page.locator('input[name="email"]').fill(email);
-  await page.locator('input[name="password"]').fill("Welcome1234");
-  await page.getByTestId("boton-registrarse").click();
+  const email = "prueba" + Date.now().toString() + "@mail.com"; //genera un correo electronico unico para cada test
+  await registerPage.completarYHacerClickEnElBotonDeRegistro(
+    "Jonh",
+    "Doe",
+    email,
+    "Welcome1234",
+  );
   await expect(page.getByText("Registro exitoso")).toBeVisible();
-  await page.goto("http://localhost:3000/");
-  await page.locator('input[name="firstName"]').fill("John");
-  await page.locator('input[name="lastName"]').fill("Doe");
-  await page.locator('input[name="email"]').fill(email);
-  await page.locator('input[name="password"]').fill("Welcome1234");
-  await page.getByTestId("boton-registrarse").click();
+  await registerPage.visitarPaginaRegistro();
+  await registerPage.completarYHacerClickEnElBotonDeRegistro(
+    "Jonh",
+    "Doe",
+    email,
+    "Welcome1234",
+  );
   await expect(page.getByText("Email already in use")).toBeVisible();
   await expect(page.getByText("Registro exitoso")).not.toBeVisible();
   //await expect (page).toHaveURL("http://localhost:3000/login");
