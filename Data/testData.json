@@ -1,70 +1,26 @@
 {
-  "usuarios": [
-    {
-      "firstName": "Juan",
-      "lastName": "Pérez",
-      "email": "juan.perez1@example.com",
-      "password": "Passw0rd1!"
-    },
-    {
-      "firstName": "María",
-      "lastName": "Gómez",
-      "email": "maria.gomez2@example.com",
-      "password": "Passw0rd2!"
-    },
-    {
-      "firstName": "Carlos",
-      "lastName": "López",
-      "email": "carlos.lopez3@example.com",
-      "password": "Passw0rd3!"
-    },
-    {
-      "firstName": "Ana",
-      "lastName": "Martínez",
-      "email": "ana.martinez4@example.com",
-      "password": "Passw0rd4!"
-    },
-    {
-      "firstName": "Luis",
-      "lastName": "Rodríguez",
-      "email": "luis.rodriguez5@example.com",
-      "password": "Passw0rd5!"
-    },
-    {
-      "firstName": "Sofía",
-      "lastName": "Fernández",
-      "email": "sofia.fernandez6@example.com",
-      "password": "Passw0rd6!"
-    },
-    {
-      "firstName": "Miguel",
-      "lastName": "Ruiz",
-      "email": "miguel.ruiz7@example.com",
-      "password": "Passw0rd7!"
-    },
-    {
-      "firstName": "Lucía",
-      "lastName": "Santos",
-      "email": "lucia.santos8@example.com",
-      "password": "Passw0rd8!"
-    },
-    {
-      "firstName": "Pedro",
-      "lastName": "Vargas",
-      "email": "pedro.vargas9@example.com",
-      "password": "Passw0rd9!"
-    },
-    {
-      "firstName": "Elena",
-      "lastName": "Castillo",
-      "email": "elena.castillo10@example.com",
-      "password": "Passw0rd10!"
-    }
-  ],
-  "usuarioValido": {
-    "firstName": "Lucia",
-    "lastName": "Castillo",
+  "UsuarioValido": {
+    "nombre": "Lucia",
+    "apellido": "Castillo",
     "email": "Lucia.castillo@example.com",
     "password": "Passw0rd10!"
+  },
+  "Usuario2": {
+    "nombre": "Jonh",
+    "apellido": "Doe",
+    "email": "prueba1776886560651@mail.com",
+    "password": "Welcome1234"
+  },
+  "Usuario3": {
+    "nombre": "Maria",
+    "apellido": "Gomez",
+    "email": "maria.gomez@example.com",
+    "password": "SecurePass456!"
+  },
+  "Usuario4": {
+    "nombre": "Carlos",
+    "apellido": "Lopez",
+    "email": "carlos.lopez@example.com",
+    "password": "MyPass789!"
   }
 }
