@@ -36,16 +36,16 @@ export class RegisterPage {
     await this.page.waitForLoadState("networkidle"); //espera a que la pagina cargue completamente
   }
 
-  async completarFormularioRegistro(
-    firstName: string,
-    lastName: string,
-    email: string,
-    password: string,
-  ) {
-    await this.firstNameInput.fill(firstName);
-    await this.lastNameInput.fill(lastName);
-    await this.emailInput.fill(email);
-    await this.passwordInput.fill(password);
+  async completarFormularioRegistro(usuario: {
+    nombre: string;
+    apellido: string;
+    email: string;
+    password: string;
+  }) {
+    await this.firstNameInput.fill(usuario.nombre); // completa el input de nombre con el valor del json
+    await this.lastNameInput.fill(usuario.apellido); // completa el input de apellido con el valor del json
+    await this.emailInput.fill(usuario.email); // completa el input de email con el valor del json
+    await this.passwordInput.fill(usuario.password); // completa el input de password con el valor del json
   }
 
   async hacerClickEnElBotonDeRegistro() {
@@ -61,12 +61,12 @@ export class RegisterPage {
     email: string,
     password: string,
   ) {
-    await this.completarFormularioRegistro(
-      firstName,
-      lastName,
-      email,
-      password,
-    );
+    await this.completarFormularioRegistro({
+      nombre: firstName,
+      apellido: lastName,
+      email: email,
+      password: password,
+    });
     await this.hacerClickEnElBotonDeRegistro();
   }
 }

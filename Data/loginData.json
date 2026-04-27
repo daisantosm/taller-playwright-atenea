@@ -1,0 +1,18 @@
+{
+  "UsuarioValido": {
+    "email": "Lucia.castillo@example.com",
+    "password": "Passw0rd10!"
+  },
+  "Usuario2": {
+    "email": "prueba1776886560651@mail.com",
+    "password": "Welcome1234"
+  },
+  "Usuario3": {
+    "email": "maria.gomez@example.com",
+    "password": "SecurePass456!"
+  },
+  "Usuario4": {
+    "email": "carlos.lopez@example.com",
+    "password": "MyPass789!"
+  }
+}

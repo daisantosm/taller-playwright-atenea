@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { RegisterPage } from "../Pages/RegisterPage";
-import TestData from "../Data/TestData.json"; //importa los datos de prueba
+import TestData from "../Data/testData.json"; //importa los datos de prueba
 
 let registerPage: RegisterPage; // declara una variable de tipo RegisterPage
 
@@ -26,12 +26,7 @@ test("TC02 Verificar boton de registro deshabilitado", async ({ page }) => {
 });
 
 test("TC03 Verificar boton se habilita", async ({ page }) => {
-  await registerPage.completarFormularioRegistro(
-    "John",
-    "Doe",
-    "prueba1231234@gmail.com",
-    "Welcome1234",
-  );
+  await registerPage.completarFormularioRegistro(TestData.UsuarioValido); // completa el formulario de registro con los datos del json
   await expect(registerPage.registerButton).toBeEnabled();
 });
 
